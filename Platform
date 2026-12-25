@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stack-IX</title>
+    <title>SGOLD-VAULT</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -110,7 +110,7 @@
                         <i class="fa-solid font-bold text-white text-lg">Æ</i>
                     </div>
                     <div>
-                        <span class="font-bold text-lg tracking-tight text-white block leading-none">STACK-IX</span>
+                        <span class="font-bold text-lg tracking-tight text-white block leading-none">SGOLD</span>
                         <span class="text-[10px] tracking-widest uppercase font-semibold text-emerald-400">Digital Bank</span>
                     </div>
                 </div>
@@ -306,7 +306,7 @@
                                 <!-- Front Face -->
                                 <div class="backface-hidden absolute inset-0 w-full h-full rounded-2xl p-5 bg-gradient-to-tr from-indigo-900 via-indigo-700 to-emerald-600 text-white flex flex-col justify-between border border-white/20 glow-brand">
                                     <div class="flex justify-between items-start">
-                                        <span class="font-bold text-base tracking-widest uppercase">AETHER PLATINUM</span>
+                                        <span class="font-bold text-base tracking-widest uppercase">SGOLD LEDGER PLATINUM</span>
                                         <i class="fa-brands fa-cc-visa text-2xl"></i>
                                     </div>
                                     <div class="my-auto">
@@ -415,32 +415,32 @@
                                 <button onclick="switchTab('transfers')" class="text-xs text-indigo-400 hover:text-indigo-300">See All</button>
                             </div>
                             <div class="space-y-3">
-                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('Marcus Vance')">
+                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('MARK_TULLOS')">
                                     <div class="flex items-center gap-3">
                                         <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/334155/FFFFFF?text=MV'">
                                         <div>
-                                            <p class="text-xs font-semibold text-slate-200">Marcus Vance</p>
-                                            <p class="text-[10px] text-slate-400">@marcus_v</p>
+                                            <p class="text-xs font-semibold text-slate-200">MARK_TULLOS</p>
+                                            <p class="text-[10px] text-slate-400">@marK_T</p>
                                         </div>
                                     </div>
                                     <span class="text-xs font-semibold text-indigo-400"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
                                 </div>
-                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('Aria Chen')">
+                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('MARK_TULLOS')">
                                     <div class="flex items-center gap-3">
                                         <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/334155/FFFFFF?text=AC'">
                                         <div>
-                                            <p class="text-xs font-semibold text-slate-200">Aria Chen</p>
-                                            <p class="text-[10px] text-slate-400">@aria_design</p>
+                                            <p class="text-xs font-semibold text-slate-200">MARK_TULLOS</p>
+                                            <p class="text-[10px] text-slate-400">@mtullos1983_design</p>
                                         </div>
                                     </div>
                                     <span class="text-xs font-semibold text-indigo-400"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
                                 </div>
-                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('Liam Brody')">
+                                <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800/80 flex items-center justify-between hover:border-slate-700 transition cursor-pointer" onclick="quickSendTo('MARK_TULLOS')">
                                     <div class="flex items-center gap-3">
                                         <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/334155/FFFFFF?text=LB'">
                                         <div>
-                                            <p class="text-xs font-semibold text-slate-200">Liam Brody</p>
-                                            <p class="text-[10px] text-slate-400">@brody_dev</p>
+                                            <p class="text-xs font-semibold text-slate-200">MARK_TULLOS</p>
+                                            <p class="text-[10px] text-slate-400">@MARK_dev</p>
                                         </div>
                                     </div>
                                     <span class="text-xs font-semibold text-indigo-400"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
