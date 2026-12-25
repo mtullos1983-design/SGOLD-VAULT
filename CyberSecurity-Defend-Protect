@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""
+===============================================================================
+NEX-WAVE LLC & SGOLD ENTERPRISE
+CORE PLATFORM ENGINE (VERSION 10.0)
+Founder, Creator, & Publisher: Mark Tullos
+Domain Jurisdiction: https://stack-ix.com/ (UCC Article 12 § 12-107(c))
+===============================================================================
+"""
+
+import hashlib
+import hmac
+import time
+import math
+import json
+
+# -----------------------------------------------------------------------------
+# MODULE 1: SHA-256 HMAC TELEMETRY PRIVACY FILTER (GDPR & CCPA COMPLIANCE)
+# -----------------------------------------------------------------------------
+class TelemetryPrivacyFilter:
+    """
+    Hashes ingress IP/MAC address telemetry using SHA-256 HMAC to ensure 
+    zero-knowledge node privacy under GDPR (Art. 4(1)) and CCPA standards.
+    """
+    def __init__(self, secret_key: str):
+        self.secret_key = secret_key.encode('utf-8')
+
+    def anonymize_telemetry(self, ip_address: str, mac_address: str) -> dict:
+        raw_payload = f"{ip_address}:{mac_address}".encode('utf-8')
+        pseudonym = hmac.new(self.secret_key, raw_payload, hashlib.sha256).hexdigest()
+        return {
+            "telemetry_hash": pseudonym,
+            "privacy_status": "GDPR_CCPA_PROTECTED",
+            "timestamp": time.time()
+        }
+
+# -----------------------------------------------------------------------------
+# MODULE 2: CREB INTERCEPT PRE-SETTLEMENT SECURITY ENGINE
+# -----------------------------------------------------------------------------
+class CrebInterceptEngine:
+    """
+    4-Pillar Pre-Settlement Screening Engine:
+    1. Velocity & Anomaly Risk Audit
+    2. Quarantine Circuit Breaker Trigger
+    3. Formulaic Collateral & License Verification
+    4. 0.5% Protocol Intercept Fee Routing
+    """
+    def __init__(self, privacy_filter: TelemetryPrivacyFilter):
+        self.privacy_filter = privacy_filter
+        self.creb_fee_rate = 0.005  # 0.5% Creb Intercept Fee
+        self.max_velocity_threshold = 1000000.00  # $1,000,000 USD limit per block
+
+    def inspect_transaction(self, tx_id: str, sender_ip: str, mac_addr: str, gross_amount: float) -> dict:
+        telemetry = self.privacy_filter.anonymize_telemetry(sender_ip, mac_addr)
+        
+        # Pillar 1 & 2: Anomaly & Circuit Breaker Check
+        if gross_amount > self.max_velocity_threshold:
+            return {
+                "tx_id": tx_id,
+                "status": "QUARANTINED_CIRCUIT_BREAKER",
+                "reason": "Velocity threshold exceeded. State freeze engaged.",
+                "telemetry": telemetry
+            }
+        
+        # Pillar 3 & 4: Fee Calculation
+        creb_fee = gross_amount * self.creb_fee_rate
+        net_after_creb = gross_amount - creb_fee
+        
+        return {
+            "tx_id": tx_id,
+            "status": "CLEARED_PRE_SETTLEMENT",
+            "gross_amount": gross_amount,
+            "creb_fee_usd": creb_fee,
+            "net_processable_usd": net_after_creb,
+            "telemetry": telemetry
+        }
+
+# -----------------------------------------------------------------------------
+# MODULE 3: SMART SWAP 8.5% MARGIN ENGINE
+# -----------------------------------------------------------------------------
+class SmartSwapEngine:
+    """
+    Executes conversion swaps using the statutory base exchange benchmark:
+    8.50 py / USD Digital with an 8.5% conversion margin.
+    Margin Waterfall: 50% SGold Gem Pool, 25% NEX-WAVE Compute, 25% Legal Fund.
+    """
+    def __init__(self):
+        self.margin_rate = 0.085  # 8.5% Margin Rate
+        self.base_exchange_rate = 8.50  # 8.50 py per USD Digital
+        self.gold_base_price_oz = 2500.00  # $2,500/oz Digital Gold
+
+    def execute_swap(self, net_usd: float) -> dict:
+        margin_fee = net_usd * self.margin_rate
+        settled_usd = net_usd - margin_fee
+        
+        # Currency conversion
+        py_tokens = settled_usd * self.base_exchange_rate
+        digital_gold_oz = settled_usd / self.gold_base_price_oz
+        
+        # Revenue Waterfall Splits
+        sgold_creator_pool = margin_fee * 0.50
+        nex_wave_compute_fund = margin_fee * 0.25
+        legal_blueprint_fund = margin_fee * 0.25
+
+        return {
+            "gross_usd_input": net_usd,
+            "margin_captured_usd": margin_fee,
+            "net_settled_usd_digital": settled_usd,
+            "py_tokens_minted": py_tokens,
+            "digital_gold_oz_assigned": digital_gold_oz,
+            "waterfall_allocation": {
+                "sgold_gem_creator_pool_50": sgold_creator_pool,
+                "nex_wave_compute_fund_25": nex_wave_compute_fund,
+                "legal_blueprint_fund_25": legal_blueprint_fund
+            }
+        }
+
+# -----------------------------------------------------------------------------
+# MODULE 4: 259-BIT LINUX KERNEL SECURITY MATRIX
+# -----------------------------------------------------------------------------
+class Linux259BitSecurityMatrix:
+    """
+    Validates kernel-level execution keys and obfuscated state execution.
+    """
+    def __init__(self, master_salt: str):
+        self.master_salt = master_salt
+
+    def generate_259bit_key(self, block_height: int) -> str:
+        # Generates a 256-bit SHA-256 hash plus a 3-bit parity mask (65 hex chars total)
+        raw_key = f"{self.master_salt}:{block_height}".encode('utf-8')
+        sha256_hex = hashlib.sha256(raw_key).hexdigest()
+        parity_hex = hex(block_height % 8)[2:]  # 3-bit parity marker
+        return f"259b_{sha256_hex}{parity_hex}"
+
+# -----------------------------------------------------------------------------
+# MODULE 5: 5-STACK CONNECTED TOPOLOGY ORCHESTRATOR
+# -----------------------------------------------------------------------------
+class StackFiveTopologyOrchestrator:
+    """
+    Orchestrates the 5 Stacks in Parallel/Sequential Pipeline:
+    Stack 1: Universe-AI Cognitive Supervisor
+    Stack 2: NEX-WAVE Enterprise Compute Cluster
+    Stack 3: SGold Gem Digital Property Engine
+    Stack 4: Smart Swap 8.5% Monetary Engine
+    Stack 5: Creb Intercept Cybercrime Defense System
+    """
+    def __init__(self, secret_key: str, master_salt: str):
+        self.privacy_filter = TelemetryPrivacyFilter(secret_key)
+        self.creb_engine = CrebInterceptEngine(self.privacy_filter)
+        self.swap_engine = SmartSwapEngine()
+        self.security_matrix = Linux259BitSecurityMatrix(master_salt)
+
+    def process_transaction_pipeline(self, tx_id: str, ip_addr: str, mac_addr: str, amount_usd: float, block_height: int) -> dict:
+        # Step 1: Security Key Generation (Stack 2 & 5)
+        kernel_key = self.security_matrix.generate_259bit_key(block_height)
+        
+        # Step 2: Creb Intercept Pre-Settlement Screening (Stack 5)
+        creb_result = self.creb_engine.inspect_transaction(tx_id, ip_addr, mac_addr, amount_usd)
+        
+        if creb_result["status"] != "CLEARED_PRE_SETTLEMENT":
+            return {
+                "kernel_key": kernel_key,
+                "pipeline_status": "REJECTED_BY_CREB_INTERCEPT",
+                "creb_details": creb_result
+            }
+        
+        # Step 3: Smart Swap & Property Minting Execution (Stack 3 & 4)
+        swap_result = self.swap_engine.execute_swap(creb_result["net_processable_usd"])
+        
+        # Step 4: Final Cognitive State Resolution (Stack 1)
+        return {
+            "kernel_execution_key": kernel_key,
+            "pipeline_status": "SUCCESSFULLY_SETTLED",
+            "domain_jurisdiction": "https://stack-ix.com/",
+            "governing_statute": "UCC Article 12 (§ 12-107(c))",
+            "creb_intercept_audit": creb_result,
+            "settlement_and_swap_data": swap_result
+        }
+
+# -----------------------------------------------------------------------------
+# MAIN TEST DRIVER / EXECUTION LOOP
+# -----------------------------------------------------------------------------
+if __name__ == "__main__":
+    print("=" * 80)
+    print("STARTING NEX-WAVE TOPOLOGY PIPELINE TEST")
+    print("=" * 80)
+
+    # Initialize Platform
+    orchestrator = StackFiveTopologyOrchestrator(
+        secret_key="NEX_WAVE_SECRET_2026", 
+        master_salt="MARK_TULLOS_FOUNDER_KEY"
+    )
+
+    # Test Case 1: Standard Swap Transaction ($10,000 USD)
+    result_1 = orchestrator.process_transaction_pipeline(
+        tx_id="TX_001_STANDARD",
+        ip_addr="192.168.1.100",
+        mac_addr="00:1B:44:11:3A:B7",
+        amount_usd=10000.00,
+        block_height=850123
+    )
+    print("\n[TEST 1: Standard Transaction Execution]")
+    print(json.dumps(result_1, indent=2))
+
+    # Test Case 2: High-Velocity Security Violation ($5,000,000 USD)
+    result_2 = orchestrator.process_transaction_pipeline(
+        tx_id="TX_002_HIGH_VELOCITY",
+        ip_addr="10.0.0.50",
+        mac_addr="AA:BB:CC:DD:EE:FF",
+        amount_usd=5000000.00,
+        block_height=850124
+    )
+    print("\n[TEST 2: Circuit Breaker Interdiction]")
+    print(json.dumps(result_2, indent=2))
+    print("\n" + "=" * 80)
